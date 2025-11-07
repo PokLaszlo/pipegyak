@@ -1,8 +1,16 @@
 <h2>Dolgozók</h2>
 
-<div style="margin-bottom: 10px;">
+<button type="button" (click)="toggleFilter()" >
+    {{showfilters? "Szűrés  kikapcsolása":"Szűrés"}}
+</button>
+
+@if(showfilters){
+<div style="margin: 10px;">
     <input [formControl]="filteredCity" placeholder="város" type="text">
+    <br>
+    <input [formControl]="filteredName" placeholder="név" type="text">
 </div>
+}
 
 <table class="table">
     <thead>
@@ -16,7 +24,9 @@
         </tr>
     </thead>
     <tbody>
-        @for (emp of filteredEmpList | empfilter:filteredCity.value; track emp.id) {
+        @for (emp of filteredEmpList | empfilter:
+            {name:filteredName.value,city:filteredCity.value}; 
+            track emp.id) {
             <tr>
                 <td>{{emp.id}}</td>
                 <td>{{emp.name}}</td>

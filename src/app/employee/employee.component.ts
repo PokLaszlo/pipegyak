@@ -13,6 +13,9 @@ import { EmpfilterPipe } from '../shared/pipes/empfilter.pipe';
   styleUrl: './employee.component.css'
 })
 export class EmployeeComponent {
+  showfilters=false;
+
+
   employeeList = [
     {id:1,name:"Erős László",age:35,email:"ex1@ex.hu",salary:200000,city:"Szeged"},
     {id:2,name:"Erős Lajos",age:35,email:"ex2@ex.hu",salary:200100,city:"Szigetszentmiklós"},
@@ -24,10 +27,16 @@ export class EmployeeComponent {
     {id:8,name:"Erős Lázár",age:35,email:"ex8@ex.hu",salary:200700,city:"Szabolcs"},
     {id:9,name:"Erős Lukács",age:35,email:"ex9@ex.hu",salary:200800,city:"Szajka"},
     {id:10,name:"Erős Liza",age:32,email:"ex10@ex.hu",salary:200900,city:"Sződ"},
-  ]
+  ];
 
   filteredCity=new FormControl('');
+  filteredName= new FormControl('');
 
   filteredEmpList=this.employeeList;
+
+  toggleFilter(){
+    console.log("kattintva");
+    this.showfilters=!this.showfilters;
+  }
 
 }
