@@ -1,0 +1,30 @@
+<h2>Dolgozók</h2>
+
+<div style="margin-bottom: 10px;">
+    <input [formControl]="filteredCity" placeholder="város" type="text">
+</div>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>id</th>
+            <th>név</th>
+            <th>kor</th>
+            <th>email</th>
+            <th>fizetés</th>
+            <th>város</th>
+        </tr>
+    </thead>
+    <tbody>
+        @for (emp of filteredEmpList | empfilter:filteredCity.value; track emp.id) {
+            <tr>
+                <td>{{emp.id}}</td>
+                <td>{{emp.name}}</td>
+                <td>{{emp.age}}</td>
+                <td>{{emp.email}}</td>
+                <td>{{emp.salary}}</td>
+                <td>{{emp.city}}</td>
+            </tr>
+        }
+    </tbody>
+</table>
