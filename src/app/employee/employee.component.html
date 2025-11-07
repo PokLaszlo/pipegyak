@@ -4,6 +4,10 @@
     {{showfilters? "Szűrés  kikapcsolása":"Szűrés"}}
 </button>
 
+<div style="margin:20px 0px 10px 0px">
+    <button (click)="showAlert()" type="button">Mutat</button>
+</div>
+
 @if(showfilters){
 <div style="margin: 10px;">
     <input [formControl]="filteredCity" placeholder="város" type="text">

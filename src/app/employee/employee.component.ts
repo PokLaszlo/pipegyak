@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { ReactiveFormsModule, FormControl } from '@angular/forms';
 import { EmpfilterPipe } from '../shared/pipes/empfilter.pipe';
+import  Swal  from 'sweetalert2';
 
 @Component({
   selector: 'app-employee',
@@ -37,6 +38,17 @@ export class EmployeeComponent {
   toggleFilter(){
     console.log("kattintva");
     this.showfilters=!this.showfilters;
+  }
+
+  showAlert(){
+    //alert("műkszik")
+    // vagy
+    Swal.fire({
+      title:"Működik",
+      showConfirmButton:false,
+      icon:"info",
+      timer:3000
+    })
   }
 
 }
